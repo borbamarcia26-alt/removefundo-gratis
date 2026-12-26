@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6557e8">
+<title>RemoveFundo Gratis — Remova fundos em segundos</title>
+<style>
+:root{--ink:#20223a;--muted:#70748a;--purple:#6557e8;--purple2:#8277ff;--line:#e8e8f1;--bg:#f7f7fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1120px)/2))}
+.brand{font-weight:850;font-size:21px;letter-spacing:-.7px}.brand b{color:var(--purple)}.tag{font-size:12px;color:var(--muted);background:#f1efff;padding:7px 10px;border-radius:20px}
+main{max-width:1120px;margin:auto;padding:58px 22px 70px}.hero{text-align:center;max-width:760px;margin:0 auto 34px}
+.eyebrow{color:var(--purple);font-weight:750;font-size:13px;letter-spacing:1.3px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-2px;margin:14px 0}
+h1 span{color:var(--purple)}.hero p{font-size:17px;color:var(--muted);line-height:1.6;margin:0 auto;max-width:620px}
+.panel{max-width:790px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 18px 55px #27205a0b}
+.drop{border:2px dashed #c9c3ff;border-radius:18px;padding:38px 18px;text-align:center;background:#fbfaff;transition:.2s}
+.drop.drag{background:#f0edff;border-color:var(--purple)}.upload-icon{width:58px;height:58px;border-radius:18px;background:#efedff;color:var(--purple);display:grid;place-items:center;font-size:27px;margin:0 auto 14px}
+.drop h2{font-size:19px;margin:0 0 7px}.drop p{color:var(--muted);font-size:14px;margin:0 0 19px}
+button,.file-label{border:0;border-radius:12px;background:var(--purple);color:#fff;padding:13px 20px;font-size:14px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.file-label:hover{background:#5144d0}button:disabled{opacity:.55;cursor:wait}
+input[type=file]{display:none}.small{font-size:12px;color:#9295a7;margin-top:13px}
+.status{min-height:24px;text-align:center;color:var(--muted);font-size:14px;margin-top:17px}.status.error{color:#c03955}.status.ok{color:#16845d}
+.preview{display:none;margin-top:24px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.preview-head h3{margin:0;font-size:17px}
+.stage{position:relative;overflow:hidden;border-radius:16px;min-height:260px;background-color:#fff;background-image:linear-gradient(45deg,#e7e7ed 25%,transparent 25%),linear-gradient(-45deg,#e7e7ed 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e7e7ed 75%),linear-gradient(-45deg,transparent 75%,#e7e7ed 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;display:flex;align-items:center;justify-content:center}
+.stage img{max-width:100%;max-height:460px;object-fit:contain;display:block}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}.controls label{font-size:13px;font-weight:700;color:var(--muted)}
+input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:3px}
+#bgFile{display:none}.secondary{background:#f0efff;color:var(--purple)}.secondary:hover{background:#e6e3ff}
+.download{margin-left:auto;text-decoration:none}.download button{background:#16845d}.download button:hover{background:#116d4c}
+.note{font-size:12px;color:#9295a7;line-height:1.5;margin-top:20px;text-align:center}
+.ad-slot{max-width:790px;min-height:100px;margin:22px auto;background:#fff;border:1px dashed #c9cbd8;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#9699aa;text-align:center;padding:14px}.ad-slot strong{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#85889a}.ad-slot span{font-size:12px}.ad-slot.top{margin-top:0;margin-bottom:25px}.ad-slot.bottom{margin-top:28px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:790px;margin:34px auto 0}
+.step{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px}.step strong{display:block;margin:8px 0}.step p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+footer{text-align:center;color:#9698a8;font-size:12px;padding:24px;border-top:1px solid var(--line);background:#fff}
+@media(max-width:650px){main{padding:40px 14px}.panel{padding:15px;border-radius:19px}.drop{padding:30px 12px}.steps{grid-template-columns:1fr}.download{margin-left:0;width:100%}.download button{width:100%}.controls{align-items:stretch}.controls>*{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="brand">RemoveFundo <b>Gratis</b></div><div class="tag">100% gratuito • Projeto aberto</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Edição de imagens com IA</div>
+<h1>Seu assunto em destaque.<br><span>O fundo, removido.</span></h1>
+<p>Envie uma imagem, remova o fundo automaticamente e baixe um PNG transparente. Simples assim.</p>
+</section>
+<!-- Espaço reservado para anúncio superior. Substitua pelo código aprovado da rede de anúncios. -->
+<div class="ad-slot top" aria-label="Espaço reservado para anúncio">
+<strong>Publicidade</strong><span>Espaço reservado para anúncio</span>
+</div>
+<section class="panel">
+<div class="drop" id="drop">
+<div class="upload-icon">✦</div>
+<h2>Envie sua imagem</h2>
+<p>Arraste uma foto para cá ou escolha um arquivo do seu dispositivo.</p>
+<label class="file-label" for="file">＋ Escolher imagem</label>
+<input id="file" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="small">PNG, JPG ou WebP • Até 10 MB</div>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+<section class="preview" id="preview">
+<div class="preview-head"><h3>Resultado</h3><span class="tag">PNG transparente</span></div>
+<div class="stage" id="stage"><img id="result" alt="Imagem sem fundo"></div>
+<div class="controls">
+<label for="color">Cor de fundo</label><input type="color" id="color" value="#ffffff" aria-label="Escolher cor de fundo">
+<label class="file-label secondary" for="bgFile">Adicionar imagem de fundo</label><input id="bgFile" type="file" accept="image/*">
+<button class="secondary" id="transparent">Transparente</button>
+<a class="download" id="download" download="imagem-sem-fundo.png"><button>↓ Baixar PNG</button></a>
+</div>
+<div class="note">A cor ou imagem de fundo é apenas uma prévia. O download principal mantém a transparência real em PNG.</div>
+</section>
+</section>
+<!-- Espaço reservado para anúncio abaixo da ferramenta. -->
+<div class="ad-slot" aria-label="Espaço reservado para anúncio">
+<strong>Publicidade</strong><span>Espaço reservado para anúncio</span>
+</div>
+<section class="steps">
+<div class="step"><div>📤</div><strong>1. Envie</strong><p>Escolha uma foto do seu celular ou computador.</p></div>
+<div class="step"><div>✨</div><strong>2. Remova</strong><p>A IA identifica o assunto e separa o fundo.</p></div>
+<div class="step"><div>⬇️</div><strong>3. Baixe</strong><p>Salve seu PNG transparente ou personalize a prévia.</p></div>
+</section>
+<!-- Espaço reservado para anúncio no rodapé. -->
+<div class="ad-slot bottom" aria-label="Espaço reservado para anúncio">
+<strong>Publicidade</strong><span>Espaço reservado para anúncio</span>
+</div>
+</main>
+<footer>RemoveFundo Gratis • Suas imagens são processadas pelo servidor e não ficam salvas permanentemente.</footer>
+<script>
+const fileInput=document.getElementById('file'),drop=document.getElementById('drop'),statusEl=document.getElementById('status'),preview=document.getElementById('preview'),result=document.getElementById('result'),stage=document.getElementById('stage'),download=document.getElementById('download');
+let resultUrl=null,bgUrl=null;
+function status(msg,type=''){statusEl.textContent=msg;statusEl.className='status '+type}
+async function processFile(file){
+ if(!file)return;
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)){status('Escolha um arquivo PNG, JPG ou WebP.','error');return}
+ if(file.size>10*1024*1024){status('A imagem deve ter no máximo 10 MB.','error');return}
+ preview.style.display='none';status('Preparando sua imagem…');
+ const data=new FormData();data.append('image',file);
+ try{
+  status('Removendo o fundo com inteligência artificial…');
+  const response=await fetch('/api/remove-background',{method:'POST',body:data});
+  if(!response.ok){let msg='Não foi possível remover o fundo.';try{const j=await response.json();msg=j.detail||msg}catch(e){}throw new Error(msg)}
+  const blob=await response.blob();
+  if(resultUrl)URL.revokeObjectURL(resultUrl);
+  resultUrl=URL.createObjectURL(blob);result.src=resultUrl;download.href=resultUrl;
+  stage.style.backgroundImage='';stage.style.backgroundColor='#ffffff';
+  preview.style.display='block';status('Fundo removido! Sua imagem está pronta.','ok');
+  preview.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(e){status(e.message+' Confira se o servidor está iniciado.','error')}
+}
+fileInput.addEventListener('change',e=>processFile(e.target.files[0]));
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>processFile(e.dataTransfer.files[0]));
+document.getElementById('color').addEventListener('input',e=>{stage.style.backgroundImage='';stage.style.backgroundColor=e.target.value});
+document.getElementById('transparent').addEventListener('click',()=>{stage.style.backgroundColor='#fff';stage.style.backgroundImage='linear-gradient(45deg,#e7e7ed 25%,transparent 25%),linear-gradient(-45deg,#e7e7ed 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e7e7ed 75%),linear-gradient(-45deg,transparent 75%,#e7e7ed 75%)';stage.style.backgroundSize='22px 22px';});
+document.getElementById('bgFile').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;if(bgUrl)URL.revokeObjectURL(bgUrl);bgUrl=URL.createObjectURL(f);
+ stage.style.backgroundImage=`url("${bgUrl}")`;stage.style.backgroundSize='cover';stage.style.backgroundPosition='center';
+});
+</script>
+</body>
+</html>
