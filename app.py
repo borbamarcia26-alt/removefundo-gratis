@@ -1,30 +1,46 @@
+
+import os
+import requests
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
-from rembg import remove, new_session
-from PIL import Image
-from io import BytesIO
-import os
 
-app = FastAPI(title="RemoveFundo Gratis")
-# O modelo é carregado uma vez para evitar recarregá-lo em cada pedido.
-session = new_session("u2net")
+app = FastAPI()
 
 @app.post("/api/remove-background")
-async def remove_background(image: UploadFile = File(...)):
-    allowed = {"image/png", "image/jpeg", "image/webp"}
-    if image.content_type not in allowed:
-        raise HTTPException(status_code=400, detail="Formato não permitido. Envie PNG, JPG ou WebP.")
-    data = await image.read()
-    if len(data) > 10 * 1024 * 1024:
-        raise HTTPException(status_code=413, detail="A imagem ultrapassa o limite de 10 MB.")
+def remove_background(file: UploadFile = File(...)):
+    api_key = os.getenv("POOF_API_KEY")
+
+    if not api_key:
+        raise HTTPException(status_code=500, detail="Chave da API não configurada.")
+
+    image_bytes = file.file.read()
+
+    if not image_bytes:
+        raise HTTPException(status_code=400, detail="Nenhuma imagem enviada.")
+
     try:
-        # Verifica se o arquivo é uma imagem válida antes do processamento.
-        Image.open(BytesIO(data)).verify()
-        output = remove(data, session=session)
-        return Response(content=output, media_type="image/png",
-                        headers={"Content-Disposition": 'attachment; filename="imagem-sem-fundo.png"'})
-    except Exception:
-        raise HTTPException(status_code=422, detail="Não foi possível processar esta imagem.")
+        result = requests.post(
+            "https://api.poof.bg/v1/remove",
+            headers={"x-api-key": api_key},
+            files={
+                "file": (
+                    file.filename or "imagem.png",
+                    image_bytes,
+                    file.content_type or "application/octet-stream"
+                )
+            },
+            timeout=120
+        )
+    except requests.RequestException:
+        raise HTTPException(status_code=502, detail="Erro ao conectar ao serviço de remoção.")
+
+    if not result.ok:
+        raise HTTPException(status_code=502, detail="Não foi possível remover o fundo.")
+
+    return Response(
+        content=result.content,
+        media_type=result.headers.get("content-type", "image/png")
+    )
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
