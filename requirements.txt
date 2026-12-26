@@ -1,5 +1,5 @@
+
 fastapi
 uvicorn[standard]
 python-multipart
-rembg[cpu]
-Pillow
+requests
